@@ -1,4 +1,6 @@
 import { channel } from "node:diagnostics_channel";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const started = channel("lab.operation.started");
 const completed = channel("lab.operation.completed");
@@ -28,7 +30,7 @@ export function runDemo() {
   return events;
 }
 
-if (process.argv[1] && import.meta.url === new URL("file://" + process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   for (const event of runDemo()) {
     console.log(JSON.stringify(event));
   }
